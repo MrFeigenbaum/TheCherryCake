@@ -2,21 +2,27 @@ import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { closeCartDrawer } from '../../store/uiSlice';
-import { updateQuantity, removeItem, clearCart } from '../../store/cartSlice';
+import { isCartItem, updateQuantity, removeItem, clearCart } from '../../store/cartSlice';
+import useTranslation from '../../i18n/useTranslation';
+import { translateProductName } from '../../i18n/catalog';
+import CustomSelect from '../ui/CustomSelect';
 
 export function CartDrawer() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const isOpen = useSelector((state) => state.ui?.isCartDrawerOpen);
-  const cartItems = useSelector((state) => state.cart?.items || []);
+  const rawCartItems = useSelector((state) => state.cart?.items || []);
+  const cartItems = rawCartItems.filter(isCartItem);
   const regionCode = useSelector((state) => state.region?.code || 'UZB');
   const regions = useSelector((state) => state.region?.regions || []);
   const currentRegion = regions.find((r) => r.code === regionCode) || {
     currencySymbol: "so'm",
-    vatRate: 12.0
+    vatRate: 0.15
   };
   const currencySymbol = currentRegion.currencySymbol || "so'm";
-  const vatRate = currentRegion.vatRate || 12.0;
+  const rawVatRate = currentRegion.vatRate ?? 0.15;
+  const normalizedVat = rawVatRate > 1 ? rawVatRate / 100 : rawVatRate;
 
   const [fulfillment, setFulfillment] = useState('PICKUP'); // 'PICKUP' | 'DELIVERY'
   const [pickupHub, setPickupHub] = useState('hub-central');
@@ -28,14 +34,27 @@ export function CartDrawer() {
   };
 
   const subtotal = cartItems.reduce((acc, item) => acc + (item.unitPrice || 0) * (item.quantity || 1), 0);
-  const vatAmount = subtotal * (vatRate / 100);
-  const deliveryFee = fulfillment === 'DELIVERY' ? (regionCode === 'UZB' ? 25000 : 5) : 0;
+  const vatAmount = subtotal * normalizedVat;
+  const baseDeliveryFee = regionCode === 'UZB' ? 25000 : 5;
+  const deliveryFee =
+    fulfillment === 'DELIVERY'
+      ? deliveryZone === 'zone-express'
+        ? baseDeliveryFee * 1.5
+        : baseDeliveryFee
+      : 0;
   const grandTotal = subtotal + vatAmount + deliveryFee;
 
-  if (!isOpen) return null;
-
   return (
-    <>
+    <div
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 3800,
+        pointerEvents: isOpen ? 'auto' : 'none',
+        visibility: isOpen ? 'visible' : 'hidden',
+        transition: 'visibility 0.35s ease'
+      }}
+    >
       {/* Backdrop Overlay */}
       <div
         className="cart-overlay active"
@@ -48,13 +67,14 @@ export function CartDrawer() {
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
           zIndex: 3790,
-          transition: 'opacity 0.3s ease'
+          opacity: isOpen ? 1 : 0,
+          transition: 'opacity 0.35s ease'
         }}
       />
 
       {/* Slide-out Drawer */}
       <aside
-        className="cart-drawer open"
+        className={`cart-drawer ${isOpen ? 'open' : ''}`}
         id="cartDrawer"
         aria-label="Shopping Bag"
         style={{
@@ -70,8 +90,8 @@ export function CartDrawer() {
           zIndex: 3800,
           display: 'flex',
           flexDirection: 'column',
-          transform: 'translateX(0)',
-          transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+          transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
+          transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
         }}
       >
         {/* Drawer Header */}
@@ -110,7 +130,7 @@ export function CartDrawer() {
                 fontWeight: 700
               }}
             >
-              Your Sweet Bag
+              {t('cart.title', 'Your Sweet Bag')}
             </h3>
             <span
               style={{
@@ -122,7 +142,7 @@ export function CartDrawer() {
                 borderRadius: '999px'
               }}
             >
-              {cartItems.reduce((acc, i) => acc + (i.quantity || 1), 0)} items
+              {cartItems.reduce((acc, i) => acc + (i.quantity || 1), 0)} {t('reports.ordersCount', 'items')}
             </span>
           </div>
 
@@ -175,7 +195,7 @@ export function CartDrawer() {
                 marginBottom: '10px'
               }}
             >
-              Order Fulfillment
+              {t('cart.fulfillment', 'Order Fulfillment')}
             </div>
 
             <div style={{ display: 'flex', gap: '8px', marginBottom: '10px' }}>
@@ -194,7 +214,7 @@ export function CartDrawer() {
                   cursor: 'pointer'
                 }}
               >
-                Flagship Pickup
+                {t('cart.pickup', 'Flagship Pickup')}
               </button>
               <button
                 type="button"
@@ -211,45 +231,50 @@ export function CartDrawer() {
                   cursor: 'pointer'
                 }}
               >
-                Courier Delivery
+                {t('cart.delivery', 'Courier Delivery')}
               </button>
             </div>
 
             {fulfillment === 'PICKUP' ? (
-              <select
+              <CustomSelect
+                compact
+                ariaLabel={t('cart.pickup', 'Flagship Pickup')}
                 value={pickupHub}
-                onChange={(e) => setPickupHub(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '8px 12px',
-                  borderRadius: '8px',
-                  border: '2px solid var(--cherry-border)',
-                  backgroundColor: 'var(--input-bg)',
-                  color: 'var(--text-main)',
-                  fontSize: '0.82rem'
-                }}
-              >
-                <option value="hub-central">Tashkent Central Flagship (Amir Timur Ave, 12)</option>
-                <option value="hub-samarkand">Samarkand Boutique Hub (Registan Plaza, 4)</option>
-                <option value="hub-bukhara">Bukhara Old City Pâtisserie (Lyabi Khauz, 1)</option>
-              </select>
+                onChange={setPickupHub}
+                options={[
+                  {
+                    value: 'hub-central',
+                    label: t('cart.hubCentral', 'Tashkent Central Flagship (Amir Timur Ave, 12)'),
+                  },
+                  {
+                    value: 'hub-samarkand',
+                    label: t('cart.hubSamarkand', 'Samarkand Boutique Hub (Registan Plaza, 4)'),
+                  },
+                  {
+                    value: 'hub-bukhara',
+                    label: t('cart.hubBukhara', 'Bukhara Old City Pâtisserie (Lyabi Khauz, 1)'),
+                  },
+                ]}
+              />
             ) : (
-              <select
+              <CustomSelect
+                compact
+                ariaLabel={t('cart.delivery', 'Courier Delivery')}
                 value={deliveryZone}
-                onChange={(e) => setDeliveryZone(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '8px 12px',
-                  borderRadius: '8px',
-                  border: '2px solid var(--cherry-border)',
-                  backgroundColor: 'var(--input-bg)',
-                  color: 'var(--text-main)',
-                  fontSize: '0.82rem'
-                }}
-              >
-                <option value="zone-standard">City Center Zone (+{formatPrice(deliveryFee)})</option>
-                <option value="zone-express">Metropolitan Express (+{formatPrice(deliveryFee * 1.5)})</option>
-              </select>
+                onChange={setDeliveryZone}
+                options={[
+                  {
+                    value: 'zone-standard',
+                    label: t('cart.zoneStandard', 'City Center Zone'),
+                    meta: `+${formatPrice(baseDeliveryFee)}`,
+                  },
+                  {
+                    value: 'zone-express',
+                    label: t('cart.zoneExpress', 'Metropolitan Express'),
+                    meta: `+${formatPrice(baseDeliveryFee * 1.5)}`,
+                  },
+                ]}
+              />
             )}
           </div>
 
@@ -268,18 +293,20 @@ export function CartDrawer() {
             >
               <span style={{ fontSize: '48px' }}>🍰</span>
               <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.2rem', color: 'var(--cheesecake-cream)' }}>
-                Your bag is empty
+                {t('cart.emptyTitle', 'Your bag is empty')}
               </div>
               <p style={{ fontSize: '0.85rem', margin: 0, maxWidth: '240px' }}>
-                Add artisanal cakes and handcrafted delicacies to enjoy prompt confectionery fulfillment.
+                {t('cart.emptyText', 'Add artisanal cakes and handcrafted delicacies to enjoy prompt confectionery fulfillment.')}
               </p>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {cartItems.map((item, idx) => {
-                const itemKey = item.productId || idx;
-                const unitPrice = item.unitPrice || item.price || 0;
+                const itemKey = item.id || item.productId || idx;
+                const itemTarget = item.id || item.productId;
+                const unitPrice = item.unitPrice || 0;
                 const itemTotal = unitPrice * (item.quantity || 1);
+                const thumbSrc = item.imageUrl || item.photoUrl;
 
                 return (
                   <div
@@ -309,11 +336,11 @@ export function CartDrawer() {
                         overflow: 'hidden'
                       }}
                     >
-                      {item.imageUrl ? (
+                      {thumbSrc ? (
                         <img
-                          src={item.imageUrl}
-                          alt={item.name}
-                          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                          src={thumbSrc}
+                          alt={translateProductName(t, item.name)}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         />
                       ) : (
                         <span style={{ fontSize: '28px' }}>🍰</span>
@@ -332,21 +359,8 @@ export function CartDrawer() {
                           textOverflow: 'ellipsis'
                         }}
                       >
-                        {item.name}
+                        {translateProductName(t, item.name)}
                       </div>
-
-                      {item.customizations?.specs && (
-                        <div
-                          style={{
-                            fontSize: '0.72rem',
-                            color: 'var(--text-dim)',
-                            lineHeight: 1.3,
-                            marginTop: '2px'
-                          }}
-                        >
-                          {item.customizations.specs}
-                        </div>
-                      )}
 
                       <div
                         style={{
@@ -364,7 +378,7 @@ export function CartDrawer() {
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
                       <button
                         type="button"
-                        onClick={() => dispatch(removeItem(item.productId))}
+                        onClick={() => dispatch(removeItem(itemTarget))}
                         title="Remove item"
                         style={{
                           background: 'none',
@@ -382,7 +396,7 @@ export function CartDrawer() {
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
-                          backgroundColor: 'rgba(0, 0, 0, 0.3)',
+                          backgroundColor: 'var(--color-surface-soft)',
                           border: '1px solid var(--cherry-border)',
                           borderRadius: '6px',
                           overflow: 'hidden'
@@ -392,9 +406,9 @@ export function CartDrawer() {
                           type="button"
                           onClick={() => {
                             if (item.quantity > 1) {
-                              dispatch(updateQuantity({ productId: item.productId, quantity: item.quantity - 1 }));
+                              dispatch(updateQuantity({ id: item.id, productId: item.productId, quantity: item.quantity - 1 }));
                             } else {
-                              dispatch(removeItem(item.productId));
+                              dispatch(removeItem(itemTarget));
                             }
                           }}
                           style={{
@@ -413,7 +427,7 @@ export function CartDrawer() {
                         </span>
                         <button
                           type="button"
-                          onClick={() => dispatch(updateQuantity({ productId: item.productId, quantity: item.quantity + 1 }))}
+                          onClick={() => dispatch(updateQuantity({ id: item.id, productId: item.productId, quantity: item.quantity + 1 }))}
                           style={{
                             background: 'none',
                             border: 'none',
@@ -448,16 +462,16 @@ export function CartDrawer() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-dim)' }}>
-              <span>Subtotal:</span>
+              <span>{t('cart.subtotal', 'Subtotal')}:</span>
               <span>{formatPrice(subtotal)}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-dim)' }}>
-              <span>Estimated Legal VAT ({vatRate}%):</span>
+              <span>{t('cart.vat', 'VAT ({rate}%)', { rate: Math.round(normalizedVat * 100) })}:</span>
               <span>{formatPrice(vatAmount)}</span>
             </div>
             {fulfillment === 'DELIVERY' && (
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-dim)' }}>
-                <span>Courier Delivery:</span>
+                <span>{t('cart.deliveryFee', 'Courier Delivery')}:</span>
                 <span>{formatPrice(deliveryFee)}</span>
               </div>
             )}
@@ -472,7 +486,7 @@ export function CartDrawer() {
                 paddingTop: '8px'
               }}
             >
-              <span>Total:</span>
+              <span>{t('cart.total', 'Total')}:</span>
               <span style={{ color: 'var(--sakura-pink)' }}>{formatPrice(grandTotal)}</span>
             </div>
 
@@ -500,8 +514,29 @@ export function CartDrawer() {
                 gap: '8px'
               }}
             >
-              <span>Proceed to Checkout</span>
+              <span>{t('cart.checkoutBtn', 'Proceed to Checkout')}</span>
               <span>&rarr;</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                dispatch(closeCartDrawer());
+                navigate('/cart');
+              }}
+              style={{
+                width: '100%',
+                padding: '10px',
+                borderRadius: '9999px',
+                fontWeight: 600,
+                fontSize: '0.88rem',
+                background: 'transparent',
+                color: 'var(--text-main)',
+                border: '1.5px solid var(--cherry-border)',
+                cursor: 'pointer'
+              }}
+            >
+              {t('cart.viewFullCart', 'View Full Cart')}
             </button>
 
             <button
@@ -516,12 +551,12 @@ export function CartDrawer() {
                 textDecoration: 'underline'
               }}
             >
-              Empty Bag
+              {t('cart.clear', 'Empty Bag')}
             </button>
           </div>
         )}
       </aside>
-    </>
+    </div>
   );
 }
 

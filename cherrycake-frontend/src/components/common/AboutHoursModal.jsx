@@ -1,11 +1,13 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { closeAboutModal, openCustomCake } from '../../store/uiSlice';
+import { closeAboutModal } from '../../store/uiSlice';
+import useTranslation from '../../i18n/useTranslation';
 
 export function AboutHoursModal() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const isOpen = useSelector((state) => state.ui?.isAboutModalOpen);
 
   if (!isOpen) return null;
@@ -13,11 +15,6 @@ export function AboutHoursModal() {
   const handleBooking = () => {
     dispatch(closeAboutModal());
     navigate('/booking');
-  };
-
-  const handleCustomCake = () => {
-    dispatch(closeAboutModal());
-    dispatch(openCustomCake());
   };
 
   const handleBrowseMenu = () => {
@@ -103,7 +100,7 @@ export function AboutHoursModal() {
                   display: 'block'
                 }}
               >
-                Haute Pâtisserie &amp; Specialty Café
+                {t('about.eyebrow', 'Haute Pâtisserie & Specialty Café')}
               </span>
               <h2
                 id="aboutModalTitle"
@@ -115,7 +112,7 @@ export function AboutHoursModal() {
                   margin: 0
                 }}
               >
-                About &amp; Hospitality Hours
+                {t('about.title', 'About & Hospitality Hours')}
               </h2>
             </div>
           </div>
@@ -129,8 +126,8 @@ export function AboutHoursModal() {
               height: '36px',
               borderRadius: '50%',
               border: '2px solid var(--cherry-border)',
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#FFFFFF',
+              background: 'var(--color-surface-soft)',
+              color: 'var(--text-main)',
               fontSize: '1.3rem',
               cursor: 'pointer',
               display: 'flex',
@@ -146,7 +143,7 @@ export function AboutHoursModal() {
         {/* Story Section */}
         <div
           style={{
-            background: 'rgba(45, 14, 36, 0.55)',
+            background: 'var(--color-surface-soft)',
             border: '2px solid var(--cherry-border)',
             borderRadius: '16px',
             padding: '20px',
@@ -161,7 +158,7 @@ export function AboutHoursModal() {
               marginBottom: '8px'
             }}
           >
-            Our Heritage &amp; Craftsmanship
+            {t('about.heritageTitle', 'Our Heritage & Craftsmanship')}
           </h3>
           <p
             style={{
@@ -171,10 +168,7 @@ export function AboutHoursModal() {
               margin: 0
             }}
           >
-            Founded with a passion for exquisite confectionery, <strong>Cherry Cake</strong> unites
-            classical French viennoiserie with delicate Japanese cherry blossom botanicals.
-            Every gateau, macaron, and celebration tier is handcrafted daily by our master pâtissiers
-            using single-origin Normandy butter, organic vanilla beans, and premier Belgian chocolate.
+            {t('about.heritageText', 'Founded with a passion for exquisite confectionery, Cherry Cake unites classical French viennoiserie with delicate Japanese cherry blossom botanicals. Every gateau, macaron, and celebration tier is handcrafted daily by our master pâtissiers using single-origin Normandy butter, organic vanilla beans, and premier Belgian chocolate.')}
           </p>
         </div>
 
@@ -190,7 +184,7 @@ export function AboutHoursModal() {
               marginBottom: '12px'
             }}
           >
-            Operating Schedules
+            {t('about.hoursTitle', 'Operating Schedules')}
           </h3>
           <div
             style={{
@@ -210,11 +204,11 @@ export function AboutHoursModal() {
             >
               <div style={{ fontSize: '1.4rem', marginBottom: '6px' }}>☕</div>
               <strong style={{ display: 'block', color: 'var(--cheesecake-cream)', fontSize: '0.95rem' }}>
-                Café &amp; Dining
+                {t('about.diningRoomTitle', 'Café & Dining Room')}
               </strong>
               <div style={{ color: 'var(--text-dim)', fontSize: '0.85rem', marginTop: '4px' }}>
-                <div>Mon – Fri: <strong>08:00 – 22:00</strong></div>
-                <div>Sat – Sun: <strong>09:00 – 23:00</strong></div>
+                <div>{t('about.diningMonFri', 'Monday – Friday: 08:00 – 22:00')}</div>
+                <div>{t('about.diningSatSun', 'Saturday – Sunday: 09:00 – 23:00')}</div>
               </div>
             </div>
 
@@ -229,12 +223,12 @@ export function AboutHoursModal() {
             >
               <div style={{ fontSize: '1.4rem', marginBottom: '6px' }}>🛍️</div>
               <strong style={{ display: 'block', color: 'var(--cheesecake-cream)', fontSize: '0.95rem' }}>
-                Boutique Pickup Hub
+                {t('about.hubPickupTitle', 'Boutique Hub Pickup')}
               </strong>
               <div style={{ color: 'var(--text-dim)', fontSize: '0.85rem', marginTop: '4px' }}>
-                <div>Daily: <strong>08:30 – 21:30</strong></div>
+                <div>{t('about.hubPickupDaily', 'Daily: 08:30 – 21:30')}</div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--mint-fresh)', marginTop: '2px' }}>
-                  Ready within 15 mins
+                  {t('about.hubPickupNote', 'Pre-orders ready in 15 minutes')}
                 </div>
               </div>
             </div>
@@ -250,12 +244,12 @@ export function AboutHoursModal() {
             >
               <div style={{ fontSize: '1.4rem', marginBottom: '6px' }}>🛵</div>
               <strong style={{ display: 'block', color: 'var(--cheesecake-cream)', fontSize: '0.95rem' }}>
-                Courier Delivery
+                {t('about.deliveryTitle', 'Climate-Controlled Delivery')}
               </strong>
               <div style={{ color: 'var(--text-dim)', fontSize: '0.85rem', marginTop: '4px' }}>
-                <div>Daily: <strong>10:00 – 20:30</strong></div>
+                <div>{t('about.deliveryDaily', 'Daily: 10:00 – 20:30')}</div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--sakura-pink)', marginTop: '2px' }}>
-                  Temperature-controlled van
+                  {t('about.deliveryNote', 'Insulated thermal packaging')}
                 </div>
               </div>
             </div>
@@ -270,7 +264,7 @@ export function AboutHoursModal() {
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: '12px',
-            background: 'rgba(255, 255, 255, 0.03)',
+            background: 'var(--color-surface-soft)',
             border: '2px solid var(--cherry-border)',
             borderRadius: '14px',
             padding: '14px 18px',
@@ -279,11 +273,11 @@ export function AboutHoursModal() {
           }}
         >
           <div>
-            <span style={{ color: 'var(--text-dim)' }}>Flagship Location:</span>{' '}
-            <strong style={{ color: '#FFFFFF' }}>14 Sakura Boulevard, Central District</strong>
+            <span style={{ color: 'var(--text-dim)' }}>{t('about.flagshipLocation', 'Flagship Location:')}</span>{' '}
+            <strong style={{ color: 'var(--text-main)' }}>14 Sakura Boulevard, Central District</strong>
           </div>
           <div>
-            <span style={{ color: 'var(--text-dim)' }}>Concierge:</span>{' '}
+            <span style={{ color: 'var(--text-dim)' }}>{t('about.concierge', 'Concierge:')}</span>{' '}
             <strong style={{ color: 'var(--crust-gold)' }}>+998 (71) 200-26-26</strong>
           </div>
         </div>
@@ -303,15 +297,7 @@ export function AboutHoursModal() {
             onClick={handleBrowseMenu}
             style={{ border: '2px solid var(--cherry-border)', borderRadius: '9999px', padding: '10px 20px' }}
           >
-            Explore Menu
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={handleCustomCake}
-            style={{ border: '2px solid var(--crust-gold)', color: 'var(--crust-gold)', borderRadius: '9999px', padding: '10px 20px' }}
-          >
-            🎂 Custom Cake Studio
+            {t('hero.viewMenu', 'View Menu')}
           </button>
           <button
             type="button"
@@ -319,7 +305,7 @@ export function AboutHoursModal() {
             onClick={handleBooking}
             style={{ borderRadius: '9999px', padding: '10px 24px', fontWeight: 700 }}
           >
-            Reserve a Table
+            {t('about.ctaBooking', 'Reserve a Table')}
           </button>
         </div>
       </div>

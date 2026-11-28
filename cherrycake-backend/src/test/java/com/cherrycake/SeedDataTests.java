@@ -19,19 +19,23 @@ class SeedDataTests {
     private JdbcTemplate jdbc;
 
     @Test
-    void seedsFiveRegionsWithVatAndExchangeRate() {
+    void seedsSeventeenRegionsWithVatAndExchangeRate() {
         List<Map<String, Object>> regions = jdbc.queryForList(
-                "SELECT code, currency_code, vat_rate, exchange_rate FROM regions ORDER BY code");
+                "SELECT code, currency_code, vat_rate, exchange_rate FROM regions ORDER BY id");
 
+        // V3: the five original regions, in order; V9: twelve more.
         assertThat(regions).extracting(r -> r.get("code"))
-                .containsExactly("CHN", "GEO", "KAZ", "UKR", "UZB");
-        assertThat(regions).extracting(r -> r.get("currency_code"))
-                .containsExactly("CNY", "GEL", "KZT", "UAH", "UZS");
-        assertThat(regions).extracting(r -> ((BigDecimal) r.get("vat_rate")).stripTrailingZeros())
-                .containsExactly(new BigDecimal("0.18"), new BigDecimal("0.12"), new BigDecimal("0.2"),
-                        new BigDecimal("0.08"), new BigDecimal("0.15"));
+                .containsExactlyInAnyOrder("UZB", "KAZ", "GEO", "UKR", "CHN",
+                        "ARM", "AZE", "TUR", "MDA", "ROU", "EST", "LVA", "LTU", "FIN", "SWE", "BLR", "RUS");
+        assertThat(regions.subList(0, 5)).extracting(r -> r.get("currency_code"))
+                .containsExactlyInAnyOrder("UZS", "KZT", "GEL", "UAH", "CNY");
+        assertThat(regions.subList(0, 5)).extracting(r -> ((BigDecimal) r.get("vat_rate")).stripTrailingZeros())
+                .containsExactlyInAnyOrder(new BigDecimal("0.15"), new BigDecimal("0.2"), new BigDecimal("0.12"),
+                        new BigDecimal("0.08"), new BigDecimal("0.18"));
         assertThat(regions).extracting(r -> (BigDecimal) r.get("exchange_rate"))
                 .allMatch(rate -> rate.signum() > 0);
+        assertThat(regions).extracting(r -> (BigDecimal) r.get("vat_rate"))
+                .allMatch(rate -> rate.signum() > 0 && rate.compareTo(BigDecimal.ONE) < 0);
     }
 
     @Test
@@ -42,7 +46,7 @@ class SeedDataTests {
 
     @Test
     void everyProductHasPriceInEveryRegion() {
-        assertThat(count("SELECT COUNT(*) FROM regional_prices")).isEqualTo(12 * 5);
+        assertThat(count("SELECT COUNT(*) FROM regional_prices")).isEqualTo(12 * 17);
     }
 
     @Test
@@ -62,7 +66,7 @@ class SeedDataTests {
                 + "WHERE NOT EXISTS (SELECT 1 FROM modifiers m WHERE m.group_id = g.id)")).isZero();
         assertThat(count("SELECT COUNT(*) FROM modifiers")).isPositive();
         assertThat(count("SELECT COUNT(*) FROM modifier_regional_prices"))
-                .isEqualTo(count("SELECT COUNT(*) FROM modifiers") * 5);
+                .isEqualTo(count("SELECT COUNT(*) FROM modifiers") * 17);
     }
 
     @Test

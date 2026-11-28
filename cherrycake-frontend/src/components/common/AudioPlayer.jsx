@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import useTranslation from '../../i18n/useTranslation';
 
 const FALLBACK_PLAYLIST = [
   {
@@ -24,6 +25,7 @@ const FALLBACK_PLAYLIST = [
 ];
 
 export function AudioPlayer() {
+  const { t } = useTranslation();
   const [playlist, setPlaylist] = useState(FALLBACK_PLAYLIST);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -39,6 +41,8 @@ export function AudioPlayer() {
   const bar1Ref = useRef(null);
   const bar2Ref = useRef(null);
   const bar3Ref = useRef(null);
+  const hasInteractedRef = useRef(false);
+  const startPlaybackRef = useRef(null);
 
   // Load playlist from JSON
   useEffect(() => {
@@ -89,7 +93,7 @@ export function AudioPlayer() {
   };
 
   // Real-time audio frequency loop
-  const updateEqualizerFrame = () => {
+  const updateEqualizerFrame = (timestamp = 0) => {
     const bars = [bar0Ref.current, bar1Ref.current, bar2Ref.current, bar3Ref.current];
 
     if (!audioRef.current || audioRef.current.paused) {
@@ -134,7 +138,7 @@ export function AudioPlayer() {
         });
       } else {
         // Fallback subtle rhythm
-        const t = performance.now() / 250;
+        const t = timestamp / 250;
         const fallback = [
           Math.round(5 + 3 * Math.sin(t)),
           Math.round(7 + 4 * Math.cos(t * 1.3)),
@@ -208,14 +212,17 @@ export function AudioPlayer() {
     }, 50);
   };
 
+  useEffect(() => {
+    startPlaybackRef.current = startPlayback;
+  });
+
   // User's requirement: music on VITE must start automatically when user first clicks on the page
   useEffect(() => {
-    let hasInteracted = false;
     const handleFirstClick = () => {
-      if (!hasInteracted) {
-        hasInteracted = true;
+      if (!hasInteractedRef.current) {
+        hasInteractedRef.current = true;
         if (audioRef.current && audioRef.current.paused) {
-          startPlayback();
+          startPlaybackRef.current?.();
         }
       }
     };
@@ -224,7 +231,7 @@ export function AudioPlayer() {
     return () => {
       document.removeEventListener('click', handleFirstClick);
     };
-  }, [playlist]);
+  }, []);
 
   // Clean up on unmount
   useEffect(() => {
@@ -279,7 +286,7 @@ export function AudioPlayer() {
               <span ref={bar2Ref} className="eq-bar bar-3"></span>
               <span ref={bar3Ref} className="eq-bar bar-4"></span>
             </span>
-            <span>{isPlaying ? 'Now Playing' : 'Paused'}</span>
+            <span>{isPlaying ? t('audio.nowPlaying', 'Now Playing') : t('audio.paused', 'Paused')}</span>
           </span>
         </div>
       </div>

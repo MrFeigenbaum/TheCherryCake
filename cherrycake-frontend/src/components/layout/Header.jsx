@@ -1,20 +1,35 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { toggleTheme, openCustomCake, openAboutModal } from '../../store/uiSlice';
+import { toggleTheme } from '../../store/uiSlice';
+import { useAuthRole } from '../../hooks/useAuthRole';
 import CountrySwitcher from './CountrySwitcher';
+import LanguageSwitcher from './LanguageSwitcher';
 import CartBadge from './CartBadge';
+import { useTranslation } from '../../i18n/useTranslation';
 
 export function Header() {
   const dispatch = useDispatch();
-  const user = useSelector((state) => state.auth.user);
+  const { t } = useTranslation();
+  const { isSignedIn, canSeeAdmin, canEditPrices } = useAuthRole();
   const currentTheme = useSelector((state) => state.ui?.theme || 'dark');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${isScrolled ? ' scrolled' : ''}`}>
       <nav className="cc-navbar">
         {/* Brand Logo */}
-        <Link to="/" className="navbar-brand">
+        <Link to="/" className="navbar-brand" onClick={closeMobileMenu}>
           <div className="navbar-brand-icon">
             <img
               src="/TransparentSakuraFlower.png?v=3"
@@ -44,107 +59,54 @@ export function Header() {
           </div>
           <div className="navbar-brand-text">
             <span className="navbar-title">Cherry Cake</span>
-            <span className="navbar-subtitle">Bakery &amp; Cafe</span>
+            <span className="navbar-subtitle">{t('nav.brandSubtitle', 'Bakery & Café')}</span>
           </div>
         </Link>
 
-        {/* Navigation Links (matching 8080 portal) */}
+        {/* Desktop Navigation Links */}
         <div className="navbar-links">
           <NavLink to="/menu" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span>Artisan Menu</span>
-            <span className="sr-only">Меню</span>
+            <span>{t('nav.menu', 'Artisan Menu')}</span>
           </NavLink>
           <NavLink to="/booking" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span>Table Reservation</span>
-            <span className="sr-only">Бронь</span>
+            <span>{t('nav.booking', 'Table Reservation')}</span>
           </NavLink>
-          <button
-            type="button"
-            className="nav-link"
-            onClick={() => dispatch(openAboutModal())}
-            style={{ background: 'none', border: 'none', cursor: 'pointer' }}
-          >
-            About &amp; Hours
-          </button>
-          {user ? (
-            <NavLink to="/account" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-              Sign In / Account
-            </NavLink>
-          ) : (
-            <NavLink to="/login" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-              Sign In / Account
+          <NavLink to="/about" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <span>{t('nav.about', 'About & Hours')}</span>
+          </NavLink>
+          {canEditPrices && (
+            <NavLink to="/reports" className={({ isActive }) => `nav-link nav-link-extra${isActive ? ' active' : ''}`}>
+              <span>{t('nav.reports', 'Reports')}</span>
             </NavLink>
           )}
-          <button
-            type="button"
-            className="nav-link"
-            onClick={() => dispatch(openCustomCake())}
-            style={{
-              color: 'var(--crust-gold)',
-              fontWeight: 700,
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center'
-            }}
-          >
-            <svg
-              className="inline-svg-icon"
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '3px' }}
-            >
-              <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
-              <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
-              <path d="M2 21h20" />
-              <path d="M7 8v2" />
-              <path d="M12 8v2" />
-              <path d="M17 8v2" />
-              <path d="M7 4h.01" />
-              <path d="M12 4h.01" />
-              <path d="M17 4h.01" />
-            </svg>
-            Custom Cake
-          </button>
-          <NavLink to="/reports" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span>Reports &amp; Analytics</span>
-            <span className="sr-only">Отчёты</span>
-          </NavLink>
-          <NavLink to="/account" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            My Cabinet
-          </NavLink>
           <a
             href="/swagger.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="nav-link"
+            className="nav-link nav-link-extra"
           >
-            API Reference
+            {t('nav.apiDocs', 'API Docs')}
           </a>
-          {user?.role === 'ADMIN' && (
-            <NavLink to="/admin/catalog" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-              Admin Portal
+          <NavLink to="/account" className={({ isActive }) => `nav-link nav-link-extra${isActive ? ' active' : ''}`}>
+            <span>{isSignedIn ? t('nav.account', 'Account') : t('nav.login', 'Sign In')}</span>
+          </NavLink>
+          {canSeeAdmin && (
+            <NavLink to="/admin" className={({ isActive }) => `nav-link nav-link-extra${isActive ? ' active' : ''}`}>
+              {t('nav.admin', 'Admin')}
             </NavLink>
           )}
         </div>
 
-        {/* Right actions: Theme, Region, Cart */}
+        {/* Right actions: Theme, Region, Cart, Mobile Toggle */}
         <div className="navbar-actions">
           {/* Theme Toggle */}
           <button
             className="theme-toggle-btn"
             onClick={() => dispatch(toggleTheme())}
-            title={currentTheme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'}
+            title={currentTheme === 'dark' ? t('header.themeLight', 'Switch to Light theme') : t('header.themeDark', 'Switch to Dark theme')}
             aria-label="Toggle theme"
           >
-            <span id="themeToggleIcon">
+            <span key={currentTheme} id="themeToggleIcon" className="theme-toggle-icon-anim">
               {currentTheme === 'dark' ? (
                 <svg className="inline-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none"
                   stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -165,16 +127,83 @@ export function Header() {
                 </svg>
               )}
             </span>
-            <span id="themeToggleLabel">{currentTheme === 'dark' ? 'Light' : 'Dark'}</span>
+            <span id="themeToggleLabel">{currentTheme === 'dark' ? t('nav.lightMode', 'Light') : t('nav.darkMode', 'Dark')}</span>
           </button>
 
           {/* Region Switcher */}
           <CountrySwitcher />
 
+          {/* Language Switcher */}
+          <LanguageSwitcher />
+
           {/* Cart */}
           <CartBadge />
+
+          {/* Mobile Hamburger Toggle Button */}
+          <button
+            type="button"
+            className="navbar-hamburger-btn"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            title="Menu"
+          >
+            {isMobileMenuOpen ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
+          </button>
         </div>
       </nav>
+
+      {/* Adaptive Mobile / Tablet Drawer */}
+      {isMobileMenuOpen && (
+        <div className="mobile-nav-drawer" role="dialog" aria-label="Mobile Navigation">
+          <div style={{ padding: '6px 16px 10px', display: 'flex', gap: '10px', alignItems: 'center', borderBottom: '1px solid var(--cherry-border)', marginBottom: '8px' }}>
+            <LanguageSwitcher />
+            <CountrySwitcher />
+          </div>
+          <NavLink to="/menu" className="mobile-nav-link" onClick={closeMobileMenu}>
+            <span>{t('nav.menu', 'Artisan Menu')}</span>
+          </NavLink>
+          <NavLink to="/booking" className="mobile-nav-link" onClick={closeMobileMenu}>
+            <span>{t('nav.booking', 'Table Reservation')}</span>
+          </NavLink>
+          <NavLink to="/about" className="mobile-nav-link" onClick={closeMobileMenu}>
+            <span>{t('nav.about', 'About & Hours')}</span>
+          </NavLink>
+          {canEditPrices && (
+            <NavLink to="/reports" className="mobile-nav-link" onClick={closeMobileMenu}>
+              <span>{t('nav.reports', 'Reports')}</span>
+            </NavLink>
+          )}
+          <a
+            href="/swagger.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-nav-link"
+            onClick={closeMobileMenu}
+          >
+            {t('nav.apiDocs', 'API Docs')}
+          </a>
+          <NavLink to="/account" className="mobile-nav-link" onClick={closeMobileMenu}>
+            <span>{isSignedIn ? t('nav.account', 'Account') : t('nav.login', 'Sign In')}</span>
+          </NavLink>
+          {canSeeAdmin && (
+            <NavLink to="/admin" className="mobile-nav-link" onClick={closeMobileMenu}>
+              {t('nav.admin', 'Admin')}
+            </NavLink>
+          )}
+        </div>
+      )}
     </header>
   );
 }

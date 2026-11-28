@@ -7,11 +7,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class SpaForwardController {
 
     @GetMapping(value = {
+        "/menu",
         "/cart",
         "/checkout",
         "/order-success/**",
         "/booking",
         "/about",
+        "/account",
+        "/reports",
         "/admin/**"
     })
     public String forwardSpaRoutes() {

@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setRegion } from '../../store/regionSlice';
+import { api } from '../../api/client';
+import { setRegion, setRegions } from '../../store/regionSlice';
+import { setLanguageFromRegion } from '../../store/languageSlice';
 import { calculateCart } from '../../store/cartSlice';
+import useTranslation from '../../i18n/useTranslation';
 
 const FLAG_MAP = {
   uz: 'uzb', uzb: 'uzb',
@@ -23,25 +26,76 @@ const FLAG_MAP = {
   ru: 'ru', rus: 'rus'
 };
 
-export function getFlagSrc(code) {
+function getFlagSrc(code) {
   const c = (code || '').toLowerCase().trim();
   const file = FLAG_MAP[c] || c;
   return `/assets/flags/${file}.svg`;
 }
 
-export function formatVatDisplay(val) {
-  if (val === undefined || val === null) return '12% VAT';
+function formatVatDisplay(val, vatLabel = 'VAT') {
+  if (val === undefined || val === null) return `12% ${vatLabel}`;
   let num = parseFloat(val);
   if (num < 1 && num > 0) num = num * 100;
-  return `${num % 1 === 0 ? num.toFixed(0) : num.toFixed(1)}% VAT`;
+  return `${num % 1 === 0 ? num.toFixed(0) : num.toFixed(1)}% ${vatLabel}`;
+}
+
+const ISO3_TO_ISO2 = {
+  UZB: 'UZ',
+  KAZ: 'KZ',
+  GEO: 'GE',
+  UKR: 'UA',
+  CHN: 'CN',
+  ARM: 'AM',
+  AZE: 'AZ',
+  TUR: 'TR',
+  MDA: 'MD',
+  ROU: 'RO',
+  EST: 'EE',
+  LVA: 'LV',
+  LTU: 'LT',
+  FIN: 'FI',
+  SWE: 'SE',
+  BLR: 'BY',
+  RUS: 'RU',
+};
+
+function translateCountryName(language, code, fallbackName) {
+  const iso2 = ISO3_TO_ISO2[(code || '').toUpperCase()];
+  if (!iso2 || typeof Intl === 'undefined' || typeof Intl.DisplayNames !== 'function') {
+    return fallbackName;
+  }
+  try {
+    const names = new Intl.DisplayNames([language || 'en'], { type: 'region' });
+    return names.of(iso2) || fallbackName;
+  } catch {
+    return fallbackName;
+  }
 }
 
 export function CountrySwitcher({ className = '' }) {
   const dispatch = useDispatch();
+  const { t, language } = useTranslation();
   const currentRegion = useSelector((state) => state.region.code);
   const regions = useSelector((state) => state.region.regions);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .get('/regions', { silent: true })
+      .then(({ data }) => {
+        if (active && Array.isArray(data) && data.length > 0) {
+          dispatch(setRegions(data));
+        }
+      })
+      .catch(() => {
+        // Keep the 17 built-in fallback regions if the backend is momentarily unreachable.
+      });
+    return () => {
+      active = false;
+    };
+  }, [dispatch]);
 
   useEffect(() => {
     const handleOutsideClick = (e) => {
@@ -55,6 +109,7 @@ export function CountrySwitcher({ className = '' }) {
 
   const handleSelect = (code) => {
     dispatch(setRegion(code));
+    dispatch(setLanguageFromRegion(code));
     dispatch(calculateCart());
     setIsOpen(false);
   };
@@ -130,8 +185,8 @@ export function CountrySwitcher({ className = '' }) {
                   }}
                 />
                 <span className="region-option-code">{r.code}</span>
-                <span className="region-option-name">{r.name}</span>
-                <span className="region-option-meta">{formatVatDisplay(r.vatRate)}</span>
+                <span className="region-option-name">{translateCountryName(language, r.code, r.name)}</span>
+                <span className="region-option-meta">{formatVatDisplay(r.vatRate, t('cart.vatShort', 'VAT'))}</span>
               </div>
             );
           })}
