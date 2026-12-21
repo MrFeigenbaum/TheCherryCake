@@ -1,0 +1,422 @@
+/* ============================================================= */
+/* HERO / WELCOME SECTION (MATCHING SWAGGER PORT 8080)          */
+/* ============================================================= */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 68px);
+  min-height: calc(100dvh - 68px);
+  padding-bottom: 80px;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="light"] .hero {
+  background: transparent !important;
+}
+
+/* Seamless blurred gradient & shadow transition from Hero to Artisan Menu */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 280px;
+  background: linear-gradient(to bottom,
+    rgba(18, 6, 14, 0) 0%,
+    rgba(18, 6, 14, 0.15) 25%,
+    rgba(18, 6, 14, 0.5) 50%,
+    rgba(18, 6, 14, 0.85) 75%,
+    var(--cherry-void) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-theme="light"] .hero::after {
+  background: linear-gradient(to bottom,
+    rgba(243, 223, 213, 0) 0%,
+    rgba(243, 223, 213, 0.2) 25%,
+    rgba(243, 223, 213, 0.6) 50%,
+    rgba(243, 223, 213, 0.9) 75%,
+    var(--cherry-void) 100%);
+}
+
+#storefront-section {
+  background: transparent !important;
+  position: relative;
+  z-index: 6;
+}
+
+.blossom-emblem-wrap {
+  position: relative;
+  z-index: 4;
+  width: 170px;
+  height: 170px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blossom-glow-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 57, 96, 0.35) 0%, rgba(255, 183, 197, 0.15) 50%, transparent 75%);
+  animation: pulseAura 4s ease-in-out infinite alternate;
+}
+
+.blossom-card {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(45, 14, 36, 0.95), rgba(28, 8, 22, 0.95));
+  border: 2px solid rgba(255, 183, 197, 0.35);
+  box-shadow: 0 0 35px rgba(230, 57, 96, 0.3), inset 0 0 20px rgba(255, 183, 197, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="light"] .blossom-card {
+  background: linear-gradient(135deg, #ffffff, #ffe8ee);
+  border-color: rgba(200, 35, 72, 0.4);
+  box-shadow: 0 0 25px rgba(200, 35, 72, 0.25);
+}
+
+.blossom-card img {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  animation: gentleRotate 20s linear infinite;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 960px;
+}
+
+.hero-pretitle {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--sakura-pink);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-family: 'Parisienne', cursive !important;
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  line-height: 1.05;
+  color: var(--cheesecake-cream);
+  text-shadow: 0 4px 24px rgba(230, 57, 96, 0.45);
+  margin-bottom: 8px;
+}
+
+.hero-script {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: var(--sakura-pink);
+  display: block;
+  margin-top: -6px;
+  margin-bottom: 16px;
+}
+
+.hero-description {
+  color: var(--text-dim);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto 32px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--raspberry-coulis), var(--raspberry-bright));
+  color: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(230, 57, 96, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 28px rgba(230, 57, 96, 0.65);
+}
+
+.btn-secondary {
+  background: rgba(45, 14, 36, 0.8);
+  color: var(--sakura-pink) !important;
+  border: 1px solid var(--cherry-border);
+  backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background: rgba(65, 18, 52, 0.9);
+  border-color: var(--raspberry-coulis);
+}
+
+/* ============================================================= */
+/* CONFECTIONERY DETAILS MODAL (MATCHING SWAGGER PORT 8080)     */
+/* ============================================================= */
+.modal-product-art-wrap {
+  width: 140px;
+  height: 130px;
+  margin: 0 auto 14px;
+  background: linear-gradient(135deg, rgba(230, 57, 96, 0.22), rgba(45, 14, 36, 0.6));
+  border: 1.5px solid rgba(255, 183, 197, 0.3);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(230, 57, 96, 0.25);
+  overflow: hidden;
+}
+
+[data-theme="light"] .modal-product-art-wrap {
+  background: linear-gradient(135deg, rgba(200, 35, 72, 0.12), rgba(255, 240, 244, 0.8));
+  border-color: rgba(200, 35, 72, 0.25);
+  box-shadow: 0 4px 16px rgba(200, 35, 72, 0.15);
+}
+
+.modal-product-art-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.modal-product-title {
+  font-family: 'Parisienne', cursive !important;
+  font-size: 1.6rem;
+  color: var(--cheesecake-cream);
+  margin: 8px 0 6px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.modal-product-desc {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  text-align: center;
+  max-width: 440px;
+  margin: 0 auto 12px;
+  line-height: 1.5;
+}
+
+.modal-product-base-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--sakura-pink);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* LUXURY GRADIENT BORDEAUX / WINE RED QUANTITY COUNTER CARD */
+.modal-quantity-card {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #63122c 0%, #380718 100%) !important;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(229, 176, 97, 0.45) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.modal-quantity-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff !important;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-quantity-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+}
+
+.modal-qty-btn:active {
+  transform: scale(0.92);
+}
+
+.modal-qty-btn:hover {
+  background: #f0f0f0 !important;
+}
+
+.modal-qty-input {
+  width: 58px;
+  height: 36px;
+  text-align: center;
+  padding: 4px;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: inherit;
+  outline: none;
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.modal-close-round-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 183, 197, 0.12);
+  border: 1px solid rgba(255, 183, 197, 0.25);
+  color: var(--sakura-pink);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modal-close-round-btn:hover {
+  background: rgba(230, 57, 96, 0.35);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+[data-theme="light"] .modal-close-round-btn {
+  background: var(--color-surface-soft);
+  border-color: var(--cherry-border);
+  color: var(--text-main);
+}
+
+[data-theme="light"] .modal-close-round-btn:hover {
+  background: var(--raspberry-coulis);
+  color: #ffffff;
+}
+
+.btn-checkout {
+  width: 100%;
+  background: linear-gradient(135deg, var(--raspberry-coulis), var(--raspberry-bright));
+  border: none;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(230, 57, 96, 0.4);
+}
+
+.btn-checkout:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 26px rgba(230, 57, 96, 0.65);
+}
+
+.modifier-group-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: rgba(18, 6, 14, 0.4);
+  border: 1px solid var(--cherry-border);
+  border-radius: 10px;
+}
+
+[data-theme="light"] .modifier-group-box {
+  background: rgba(255, 240, 244, 0.6);
+}
+
+.modifier-group-title {
+  font-weight: 700;
+  color: var(--cheesecake-cream);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.modifier-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 183, 197, 0.08);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.modifier-option-row:last-child {
+  border-bottom: none;
+}
+
+

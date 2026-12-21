@@ -1,0 +1,13 @@
+Thank you for your Cherry Cake order, {{customerName}}!
+
+Order number: {{orderNumber}}
+Order date: {{orderDateLine}}
+{{fulfillmentLine}}Region: {{region}}
+
+Items:
+{{itemsLines}}
+Subtotal: {{subtotal}}
+VAT ({{vatPct}}%): {{vatAmount}}{{discountLine}}{{deliveryLine}}
+Total: {{totalFormatted}}
+
+View your orders: {{accountUrl}}

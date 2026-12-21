@@ -1,0 +1,30 @@
+.navbar-brand-logo-img,
+.navbar-brand-logo-svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.country-switcher-wrap,
+.lang-switcher-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-nav-switchers {
+  padding: 6px 16px 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 1px solid var(--cherry-border);
+  margin-bottom: 8px;
+}
+
+.footer-cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

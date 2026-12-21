@@ -1,0 +1,301 @@
+/* ========================================================
+   Cherry Cake DatePicker (.cc-date-*)
+   ======================================================== */
+.cc-date-field {
+  display: grid;
+  gap: 6px;
+  position: relative;
+}
+
+.cc-date-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.checkout-field .cc-date-label {
+  color: #4a3e42;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .checkout-field .cc-date-label {
+  color: var(--text-main);
+}
+
+.cc-date {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.cc-date.is-open {
+  z-index: 70;
+}
+
+.cc-date-trigger {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--cherry-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.cc-date-trigger:hover:not(:disabled),
+.cc-date-trigger:focus-visible,
+.cc-date.is-open .cc-date-trigger {
+  border-color: var(--raspberry-coulis);
+  box-shadow: 0 0 0 3px rgba(230, 57, 96, 0.14);
+  outline: none;
+}
+
+.cc-date.has-error .cc-date-trigger {
+  border-color: var(--color-error);
+}
+
+.cc-date-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cc-date-trigger-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-date-trigger-text.is-placeholder {
+  color: var(--text-dim);
+}
+
+.cc-date-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-dim);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cc-date.is-open .cc-date-icon {
+  color: var(--raspberry-coulis);
+}
+
+.cc-date-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 90;
+  width: min(320px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--cherry-border);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  animation: ccSelectPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-theme="light"] .cc-date-popover {
+  background: #ffffff;
+  border-color: #ead6dc;
+  box-shadow: 0 18px 42px rgba(74, 20, 38, 0.16);
+}
+
+.cc-date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cc-date-month-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--cheesecake-cream);
+  margin: 0;
+}
+
+[data-theme="light"] .cc-date-month-title {
+  color: #2b1620;
+}
+
+.cc-date-nav-group {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.cc-date-nav-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--cherry-border);
+  background: var(--color-surface-soft);
+  color: var(--text-main);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cc-date-nav-btn:hover:not(:disabled) {
+  background: rgba(230, 57, 96, 0.16);
+  border-color: var(--raspberry-coulis);
+  color: var(--sakura-pink);
+}
+
+[data-theme="light"] .cc-date-nav-btn:hover:not(:disabled) {
+  background: rgba(230, 57, 96, 0.1);
+  color: var(--raspberry-coulis);
+}
+
+.cc-date-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cc-date-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.cc-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cc-date-day {
+  height: 36px;
+  width: 100%;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.cc-date-day.is-outside {
+  color: var(--text-dim);
+  opacity: 0.45;
+}
+
+.cc-date-day:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.cc-date-day:hover:not(:disabled):not(.is-selected) {
+  background: rgba(255, 183, 197, 0.15);
+  color: var(--sakura-pink);
+}
+
+[data-theme="light"] .cc-date-day:hover:not(:disabled):not(.is-selected) {
+  background: rgba(230, 57, 96, 0.1);
+  color: var(--raspberry-coulis);
+}
+
+.cc-date-day.is-today:not(.is-selected) {
+  border-color: var(--sakura-pink);
+  color: var(--sakura-pink);
+  font-weight: 800;
+}
+
+[data-theme="light"] .cc-date-day.is-today:not(.is-selected) {
+  border-color: var(--raspberry-coulis);
+  color: var(--raspberry-coulis);
+}
+
+.cc-date-day.is-selected {
+  background: linear-gradient(135deg, var(--raspberry-coulis), var(--raspberry-bright));
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(230, 57, 96, 0.35);
+}
+
+.cc-date-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cherry-border);
+}
+
+.cc-date-footer-btn {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cc-date-footer-btn.is-today-btn {
+  color: var(--sakura-pink);
+  background: rgba(255, 183, 197, 0.12);
+}
+
+[data-theme="light"] .cc-date-footer-btn.is-today-btn {
+  color: var(--raspberry-coulis);
+  background: rgba(230, 57, 96, 0.1);
+}
+
+.cc-date-footer-btn.is-today-btn:hover:not(:disabled) {
+  background: rgba(230, 57, 96, 0.22);
+}
+
+.cc-date-footer-btn.is-today-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cc-date-footer-btn.is-close-btn {
+  color: var(--text-dim);
+}
+
+.cc-date-footer-btn.is-close-btn:hover {
+  color: var(--text-main);
+  background: var(--color-surface-soft);
+}
+
+.cc-date-error {
+  color: var(--color-error);
+  font-size: 0.82rem;
+}
+

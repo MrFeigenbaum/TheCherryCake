@@ -31,9 +31,6 @@ const Booking = lazy(() => import('./pages/Booking'));
 const UIKit = lazy(() => import('./pages/UIKit'));
 const About = lazy(() => import('./pages/About'));
 const Admin = lazy(() => import('./pages/Admin'));
-const FreyjaEasterEgg = lazy(() =>
-  import('./components/common/FreyjaEasterEgg').then((m) => ({ default: m.FreyjaEasterEgg })),
-);
 
 import './App.css';
 
@@ -166,9 +163,6 @@ export default function App() {
       <AudioPlayer />
       <CartDrawer />
       <AboutHoursModal />
-      <Suspense fallback={null}>
-        <FreyjaEasterEgg />
-      </Suspense>
     </div>
   );
 }

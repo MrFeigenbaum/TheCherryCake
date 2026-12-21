@@ -1,0 +1,389 @@
+/* ============================================================= */
+/* FLAGSHIP EXPERIENCE: TABLE RESERVATION BANNER */
+/* ============================================================= */
+.reservation-banner {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto 70px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, rgba(45, 14, 36, 0.8), rgba(28, 8, 22, 0.9));
+  border: 1px solid var(--cherry-border);
+  border-radius: 20px;
+  padding: 40px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] .reservation-banner {
+  background: linear-gradient(135deg, #ffffff, #fff3f6);
+  border: 1.5px solid rgba(110, 20, 42, 0.25);
+  box-shadow: 0 10px 30px rgba(184, 46, 74, 0.12);
+}
+
+.reservation-banner::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 57, 96, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.reservation-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--cheesecake-cream);
+  margin: 4px 0 8px 0;
+}
+
+[data-theme="light"] .reservation-content h3 {
+  color: #2b0c16;
+}
+
+.reservation-content p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 620px;
+}
+
+[data-theme="light"] .reservation-content p {
+  color: #5c303c;
+}
+
+@media (max-width: 768px) {
+  .reservation-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ============================================================= */
+/* LUXURY 4-COLUMN ARTISANAL FOOTER */
+/* ============================================================= */
+.storefront-footer {
+  background: linear-gradient(180deg, #190814 0%, #0a0308 100%) !important;
+  border-top: 1px solid rgba(255, 183, 197, 0.18) !important;
+  color: #fdf2f5 !important;
+  padding: 64px 24px 88px;
+  margin-top: 80px;
+  position: relative;
+  z-index: 10;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme="light"] .storefront-footer {
+  background: linear-gradient(180deg, #f6eae5 0%, #ecd7cf 100%) !important;
+  border-top: 1px solid rgba(120, 24, 48, 0.25) !important;
+  color: #2b0c16 !important;
+}
+
+.footer-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1.3fr 1.2fr;
+  gap: 40px;
+  margin-bottom: 48px;
+  width: 100%;
+}
+
+@media (max-width: 1200px) and (min-width: 961px) {
+  .footer-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .footer-grid {
+    grid-template-columns: 1.8fr 1.1fr 1.25fr 1.15fr;
+    gap: 28px;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 960px) and (min-width: 601px) {
+  .footer-container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+  .footer-grid {
+    grid-template-columns: minmax(280px, 360px) minmax(220px, 280px);
+    justify-content: center;
+    gap: 36px 54px;
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+  }
+  .footer-bottom {
+    max-width: 694px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+    justify-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+  .footer-brand {
+    justify-content: center;
+  }
+  .footer-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .footer-badges {
+    justify-content: center;
+  }
+  .footer-hours-list li {
+    justify-content: center;
+  }
+  .footer-nav-list li a {
+    justify-content: center;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  .footer-bottom-links {
+    justify-content: center;
+  }
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.footer-logo-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(230, 57, 96, 0.45));
+}
+
+.footer-brand-title h3 {
+  font-size: 1.45rem;
+  color: var(--cheesecake-cream);
+  font-weight: 700;
+  line-height: 1.1;
+  font-family: 'Playfair Display', serif;
+}
+
+[data-theme="light"] .footer-brand-title h3 {
+  color: #2b0c16;
+}
+
+.footer-brand-title span {
+  font-size: 0.95rem;
+  color: var(--raspberry-coulis);
+  font-family: var(--font-cursive);
+}
+
+.footer-desc {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  max-width: 380px;
+}
+
+[data-theme="light"] .footer-desc {
+  color: #5c303c;
+}
+
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.f-badge {
+  background: var(--cherry-card);
+  border: 1px solid var(--cherry-border);
+  color: var(--sakura-pink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+[data-theme="light"] .f-badge {
+  background: #ffffff;
+  color: #c82348;
+  border-color: rgba(120, 24, 48, 0.2);
+}
+
+.footer-heading {
+  color: var(--cheesecake-cream);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+[data-theme="light"] .footer-heading {
+  color: #2b0c16;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--raspberry-coulis);
+  border-radius: 2px;
+}
+
+.footer-nav-list,
+.footer-hours-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav-list a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-theme="light"] .footer-nav-list a {
+  color: #5c303c;
+}
+
+.footer-nav-list a:hover {
+  color: var(--raspberry-coulis);
+  transform: translateX(3px);
+}
+
+.footer-hours-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  color: var(--text-dim);
+  border-bottom: 1px dashed var(--cherry-border);
+  padding-bottom: 6px;
+}
+
+[data-theme="light"] .footer-hours-list li {
+  color: #5c303c;
+  border-color: rgba(120, 24, 48, 0.2);
+}
+
+.footer-hours-list strong {
+  color: var(--cheesecake-cream);
+}
+
+[data-theme="light"] .footer-hours-list strong {
+  color: #2b0c16;
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cherry-card);
+  border: 1px solid var(--cherry-border);
+  color: var(--text-main);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  margin-top: 14px;
+}
+
+[data-theme="light"] .footer-btn {
+  background: #ffffff;
+  color: #2b0c16;
+  border-color: rgba(120, 24, 48, 0.3);
+}
+
+.footer-btn:hover {
+  border-color: var(--raspberry-coulis);
+  background: var(--cherry-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px var(--cherry-border-glow);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--cherry-border);
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+[data-theme="light"] .footer-bottom {
+  border-color: rgba(120, 24, 48, 0.2);
+  color: #5c303c;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+[data-theme="light"] .footer-bottom-links a {
+  color: #5c303c;
+}
+
+.footer-bottom-links a:hover {
+  color: var(--raspberry-coulis);
+}
+
+

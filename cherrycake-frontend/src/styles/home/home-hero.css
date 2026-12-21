@@ -1,0 +1,430 @@
+/* ==========================================================================
+   Cherry Cake - High Fashion Artisan Bakery & Confectionery Landing
+   Design Philosophy: Warm Champagne Cream, Rich Burgundy & Glassmorphism
+   Inspired by: Lumière Luxury Bakery & Editorial Confectionery Lookbooks
+   ========================================================================== */
+
+.cc-home-container {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO BANNER
+   -------------------------------------------------------------------------- */
+.cc-home-hero {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 48px;
+  background: linear-gradient(135deg, #fcf7f2 0%, #f7ece5 50%, #f3dfd6 100%);
+  border: 1px solid rgba(232, 220, 214, 0.9);
+  border-radius: 32px;
+  padding: 56px 64px;
+  box-shadow: 0 20px 50px rgba(123, 30, 60, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+  overflow-x: clip;
+  overflow-y: visible;
+  box-sizing: border-box;
+}
+
+/* Luxury ambient light background orbs */
+.cc-home-hero::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: min(450px, 85vw);
+  height: min(450px, 85vw);
+  background: radial-gradient(circle, rgba(235, 170, 185, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cc-home-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: 20%;
+  width: min(320px, 75vw);
+  height: min(320px, 75vw);
+  background: radial-gradient(circle, rgba(245, 230, 211, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cc-hero-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2;
+}
+
+.cc-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(123, 30, 60, 0.08);
+  border: 1px solid rgba(123, 30, 60, 0.14);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.cc-hero-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cc-hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(38px, 4.8vw, 62px);
+  font-weight: 800;
+  color: #1a1114;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.cc-hero-title-cursive {
+  font-family: 'Parisienne', var(--font-cursive);
+  font-weight: 400;
+  font-size: clamp(44px, 5.5vw, 68px);
+  color: var(--color-primary);
+  margin-left: 8px;
+  display: inline-block;
+  line-height: 1.1;
+}
+
+.cc-hero-eyebrow-accent {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: #8c5364;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 6px 0 0 2px;
+}
+
+.cc-hero-subtitle {
+  font-size: 16px;
+  color: #55444b;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 520px;
+}
+
+.cc-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.cc-hero-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #7b1e3c 0%, #561228 100%);
+  color: #ffffff !important;
+  padding: 15px 34px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px rgba(123, 30, 60, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-hero-primary-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.cc-hero-primary-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(123, 30, 60, 0.4);
+}
+
+.cc-hero-primary-btn:hover::after {
+  left: 100%;
+}
+
+.cc-hero-arrow-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  line-height: 0;
+  font-size: 0;
+  text-align: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+
+.cc-hero-arrow-bubble svg {
+  display: block;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.cc-hero-primary-btn:hover .cc-hero-arrow-bubble {
+  transform: translateX(3px);
+}
+
+.cc-hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--color-primary);
+  border: 1px solid rgba(123, 30, 60, 0.25);
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.cc-hero-secondary-btn:hover {
+  background: #ffffff;
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(123, 30, 60, 0.1);
+}
+
+/* Icons & Perks bar */
+.cc-hero-perks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(123, 30, 60, 0.12);
+  flex-wrap: wrap;
+}
+
+.cc-hero-perk-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #3b282f;
+  font-weight: 600;
+}
+
+.cc-hero-perk-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(123, 30, 60, 0.08);
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Visuals (Centerpiece + Floating Glass Cards)
+   -------------------------------------------------------------------------- */
+.cc-hero-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.cc-hero-visual-stage {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle pedestal glow ring */
+.cc-hero-pedestal-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(255, 230, 235, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  filter: blur(20px);
+  z-index: 0;
+}
+
+.cc-hero-cake-image {
+  position: relative;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(100, 25, 45, 0.2), 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.cc-hero-cake-image:hover {
+  transform: scale(1.025);
+}
+
+/* Floating Glassmorphism Card 1: Chocolate Indulgence (Left) */
+.cc-floating-card-left {
+  position: absolute;
+  top: 38%;
+  left: -24px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(90, 20, 40, 0.12);
+  z-index: 3;
+  cursor: pointer;
+  animation: floatSlow 4s ease-in-out infinite alternate;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cc-floating-card-left:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 16px 38px rgba(90, 20, 40, 0.18);
+}
+
+.cc-floating-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cc-floating-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cc-floating-title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1114;
+  margin: 0;
+}
+
+.cc-floating-caption {
+  font-size: 11px;
+  color: #7b1e3c;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Floating Glassmorphism Card 2: Strawberry Bliss (Right) */
+.cc-floating-card-right {
+  position: absolute;
+  bottom: 24px;
+  right: -24px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(90, 20, 40, 0.12);
+  z-index: 3;
+  cursor: pointer;
+  animation: floatReverse 4.5s ease-in-out infinite alternate;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cc-floating-card-right:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 16px 38px rgba(90, 20, 40, 0.18);
+}
+
+/* Floating Rating Pill */
+.cc-floating-rating {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #222222;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  z-index: 3;
+}
+
+.cc-rating-star {
+  color: #f39c12;
+  font-size: 14px;
+}
+
+.cc-rating-text {
+  color: inherit;
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+@keyframes floatReverse {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-7px); }
+}
+

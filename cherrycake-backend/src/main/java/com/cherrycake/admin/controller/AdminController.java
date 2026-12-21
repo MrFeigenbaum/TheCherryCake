@@ -10,7 +10,11 @@ import com.cherrycake.admin.dto.AdminDtos.ProductRequest;
 import com.cherrycake.admin.dto.AdminDtos.RegionRequest;
 import com.cherrycake.admin.dto.AdminDtos.UserRoleRequest;
 import com.cherrycake.admin.dto.AdminDtos.UserRoleResponse;
-import com.cherrycake.admin.service.AdminCatalogService;
+import com.cherrycake.admin.service.AdminCategoryService;
+import com.cherrycake.admin.service.AdminPricingService;
+import com.cherrycake.admin.service.AdminProductService;
+import com.cherrycake.admin.service.AdminRegionService;
+import com.cherrycake.admin.service.AdminUserRoleService;
 import com.cherrycake.auth.model.AuthenticatedUser;
 import com.cherrycake.auth.model.Role;
 import com.cherrycake.auth.service.AuthService;
@@ -53,12 +57,28 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminController
 {
     private static final String AUTH = "Authorization";
-    private final AdminCatalogService admin;
+    private final AdminCategoryService categories;
+    private final AdminProductService products;
+    private final AdminPricingService pricing;
+    private final AdminRegionService regions;
+    private final AdminUserRoleService userRoles;
     private final AuthService auth;
 
-    public AdminController(AdminCatalogService admin, AuthService auth)
+    public AdminController
+    (
+        AdminCategoryService categories,
+        AdminProductService products,
+        AdminPricingService pricing,
+        AdminRegionService regions,
+        AdminUserRoleService userRoles,
+        AuthService auth
+    )
     {
-        this.admin = admin;
+        this.categories = categories;
+        this.products = products;
+        this.pricing = pricing;
+        this.regions = regions;
+        this.userRoles = userRoles;
         this.auth = auth;
     }
 
@@ -69,7 +89,7 @@ public class AdminController
     public List<AdminCategoryResponse> getCategories(@RequestHeader(value = AUTH, required = false) String token)
     {
         auth.requireRole(token, Role.VIEWER);
-        return admin.getCategories();
+        return categories.getCategories();
     }
 
     @PostMapping("/categories")
@@ -82,7 +102,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.ADMIN);
-        return admin.createCategory(request);
+        return categories.createCategory(request);
     }
 
     @PutMapping("/categories/{id}")
@@ -95,7 +115,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.ADMIN);
-        return admin.updateCategory(id, request);
+        return categories.updateCategory(id, request);
     }
 
     @DeleteMapping("/categories/{id}")
@@ -109,7 +129,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.ADMIN);
-        admin.deleteCategory(id);
+        categories.deleteCategory(id);
     }
 
     // === products ===
@@ -119,7 +139,7 @@ public class AdminController
     public List<AdminProductResponse> getProducts(@RequestHeader(value = AUTH, required = false) String token)
     {
         auth.requireRole(token, Role.VIEWER);
-        return admin.getProducts();
+        return products.getProducts();
     }
 
     @PostMapping("/products")
@@ -132,7 +152,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.ADMIN);
-        return admin.createProduct(request);
+        return products.createProduct(request);
     }
 
     @PutMapping("/products/{id}")
@@ -145,7 +165,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.ADMIN);
-        return admin.updateProduct(id, request);
+        return products.updateProduct(id, request);
     }
 
     @DeleteMapping("/products/{id}")
@@ -158,7 +178,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.ADMIN);
-        return Map.of("deleted", admin.deleteProduct(id));
+        return Map.of("deleted", products.deleteProduct(id));
     }
 
     // === prices and availability ===
@@ -174,7 +194,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.STAFF);
-        return admin.updatePrice(id, regionCode, request);
+        return pricing.updatePrice(id, regionCode, request);
     }
 
     @PatchMapping("/products/{id}/availability/{regionCode}")
@@ -188,7 +208,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.STAFF);
-        return admin.updateAvailability(id, regionCode, request);
+        return pricing.updateAvailability(id, regionCode, request);
     }
 
     // === regions ===
@@ -198,7 +218,7 @@ public class AdminController
     public List<AdminRegionResponse> getRegions(@RequestHeader(value = AUTH, required = false) String token)
     {
         auth.requireRole(token, Role.VIEWER);
-        return admin.getRegions();
+        return regions.getRegions();
     }
 
     @PutMapping("/regions/{code}")
@@ -211,7 +231,7 @@ public class AdminController
     )
     {
         auth.requireRole(token, Role.ADMIN);
-        return admin.updateRegion(code, request);
+        return regions.updateRegion(code, request);
     }
 
     // === users and roles ===
@@ -221,7 +241,7 @@ public class AdminController
     public List<UserRoleResponse> getUserRoles(@RequestHeader(value = AUTH, required = false) String token)
     {
         auth.requireRole(token, Role.VIEWER);
-        return admin.getUserRoles();
+        return userRoles.getUserRoles();
     }
 
     @PutMapping("/users")
@@ -233,7 +253,7 @@ public class AdminController
     )
     {
         AuthenticatedUser actor = auth.requireRole(token, Role.ADMIN);
-        return admin.setUserRole(request, actor.email());
+        return userRoles.setUserRole(request, actor.email());
     }
 
     @DeleteMapping("/users/{email}")
@@ -246,6 +266,6 @@ public class AdminController
     )
     {
         AuthenticatedUser actor = auth.requireRole(token, Role.ADMIN);
-        admin.deleteUserRole(email, actor.email());
+        userRoles.deleteUserRole(email, actor.email());
     }
 }

@@ -1,0 +1,48 @@
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#130610;border:1px solid #3f1b36;border-radius:12px;">
+  <tr>
+    <td style="padding:16px 18px;">
+      <div style="padding-bottom:8px;font-size:13px;line-height:1.5;">
+        <span style="color:#b894a3;">Fulfillment: </span>
+        <strong style="color:#fdf2f5;">{{fulfillmentSummary}}</strong>
+      </div>
+      <div style="padding-bottom:8px;font-size:13px;line-height:1.5;">
+        <span style="color:#b894a3;">Schedule: </span>
+        <strong style="color:#fdf2f5;">{{dateAndTime}}</strong>
+      </div>
+      <div style="padding-bottom:8px;font-size:13px;line-height:1.5;">
+        <span style="color:#b894a3;">Contact: </span>
+        <strong style="color:#fdf2f5;">{{customerName}} &middot; {{customerPhone}}</strong>
+      </div>
+      <div style="padding-bottom:0;font-size:13px;line-height:1.5;">
+        <span style="color:#b894a3;">Email &amp; Region: </span>
+        <strong style="color:#fdf2f5;"><a href="mailto:{{customerEmail}}" style="color:#fdf2f5;text-decoration:none;">{{customerEmail}}</a> &middot; {{region}}</strong>
+      </div>
+    </td>
+  </tr>
+</table>
+<div style="margin:22px 0 8px;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ffb7c5;">
+  Order Summary
+</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#130610;border:1px solid #3f1b36;border-radius:12px;">
+  <tr>
+    <td style="padding:6px 18px 16px;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+        {{itemsRows}}
+      </table>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px dashed #4d2240;margin-top:8px;padding-top:10px;">
+        {{totalsRows}}
+        <tr>
+          <td style="padding:12px 0 0;border-top:1px solid #3c1833;font-size:15px;font-weight:800;color:#fdf2f5;">TOTAL</td>
+          <td style="padding:12px 0 0;border-top:1px solid #3c1833;text-align:right;font-size:20px;font-weight:800;color:#ffb7c5;white-space:nowrap;">{{totalFormatted}}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:22px;">
+  <tr>
+    <td align="center">
+      <a href="{{accountUrl}}" target="_blank" rel="noopener" style="display:inline-block;background-color:#d62857;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 30px;border-radius:999px;border:1px solid #f0658a;">View Your Order &rarr;</a>
+    </td>
+  </tr>
+</table>

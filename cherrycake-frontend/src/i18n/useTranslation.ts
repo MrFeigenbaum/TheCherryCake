@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../store';
 import { setLanguage } from '../store';
 import { LANGUAGES, type SupportedLanguage } from './languages';
-import { getEasterEggTexts, getUIText, type TranslationParams } from './translations';
+import { getUIText, type TranslationParams } from './translations';
 
 export type TranslateFn = (key: string, fallback?: string, params?: TranslationParams) => string;
 
@@ -28,9 +28,7 @@ export function useTranslation() {
     [dispatch],
   );
 
-  const easterEgg = getEasterEggTexts(language);
-
-  return { language, t, easterEgg, changeLanguage, languages: LANGUAGES };
+  return { language, t, changeLanguage, languages: LANGUAGES };
 }
 
 export default useTranslation;
